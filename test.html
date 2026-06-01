@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логарифм тарихы бойынша тест</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #eef2f7; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15); width: 100%; max-width: 650px; padding: 30px; border-top: 8px solid #0056b3; }
+        h2 { color: #004085; text-align: center; margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #0056b3; }
+        input[type="text"] { width: 100%; padding: 10px; border: 2px solid #b8daff; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        .btn { background-color: #007bff; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; transition: background 0.3s; }
+        .btn:hover { background-color: #0056b3; }
+        .question-box { display: none; margin-bottom: 20px; }
+        .question-text { font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #111; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background-color: #e3f2fd; border: 2px solid #90caf9; color: #0d47a1; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-size: 16px; transition: all 0.2s ease; }
+        .option-btn:hover { background-color: #bbdefb; }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; font-weight: bold; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; font-weight: bold; }
+        .progress { font-size: 14px; color: #6c757d; margin-bottom: 10px; text-align: right; }
+        #result-box { display: none; text-align: center; }
+        .score-text { font-size: 22px; font-weight: bold; color: #004085; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-box">
+        <h2>Логарифм тарихы</h2>
+        <div class="input-group">
+            <label for="username">Оқушының аты-жөні:</label>
+            <input type="text" id="username" placeholder="Атыңызды жазыңыз...">
+        </div>
+        <button class="btn" onclick="startQuiz()">Тестті бастау</button>
+    </div>
+    <div id="quiz-box" class="question-box">
+        <div class="progress" id="progress">Сұрақ 1/10</div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options-box"></div>
+    </div>
+    <div id="result-box">
+        <h2>Тест нәтижесі</h2>
+        <div class="score-text" id="result-text"></div>
+        <button class="btn" onclick="location.reload()">Қайтадан тапсыру</button>
+    </div>
+</div>
+<script>
+    const quizData = [
+        { question: "Логарифм ұғымын ең алғаш 1614 жылы ғылымға енгізген шотландық математик кім?", answers: ["Рене Декарт", "Джон Непер", "Леонард Эйлер", "Исаак Ньютон"], correct: 1 },
+        { question: "«Логарифм» сөзі грек тілінен аударғанда қандай мағына береді?", answers: ["Сандардың қатынасы", "Жылдам есептеу", "Қатынас саны", "Дәреже көрсеткіші"], correct: 2 },
+        { question: "Непер логарифмді не мақсатпен ойлап тапты?", answers: ["Астрономдар мен теңізшілердің есептеуін жеңілдету үшін", "Фигуралардың ауданын табу үшін", "Теңдеулерді шешу үшін", "Алғашқы ЭЕМ жасау үшін"], correct: 0 },
+        { question: "Ондық логарифмдер кестесін алғаш құрастырған ғалым кім?", answers: ["Генри Бригс", "Иоганн Кеплер", "Блез Паскаль", "Пьер Ферма"], correct: 0 },
+        { question: "Жер сілкінісінің күшін өлшейтін Рихтер шкаласында қандай логарифм қолданылады?", answers: ["Натурал логарифм", "Екілік логарифм", "Ондық логарифм", "Үштік логарифм"], correct: 2 },
+        { question: "Химиядағы ерітіндінің қышқылдығын анықтайтын сутегі көрсеткіші (pH) қалай есептеледі?", answers: ["Ондық логарифм арқылы", "Екілік логарифм арқылы", "Логарифмдік спираль арқылы", "Натурал логарифм арқылы"], correct: 0 },
+        { question: "Табиғатта жиі кездесетін (моллюскалардың бақалшағы, құйын) спираль қалай аталады?", answers: ["Архимед спиралі", "Логарифмдік спираль", "Алтын спираль", "Ньютон спиралі"], correct: 1 },
+        { question: "Дыбыстың қаттылығын өлшеу неге логарифмдік заңдылыққа негізделген?", answers: ["Адам құлағының қабылдауы логарифмдік сипатта болғандықтан", "Дыбыс жылдамдығы тұрақты болғандықтан", "Жарыққа байланысты", "Квадраттық функция үшін"], correct: 0 },
+        { question: "Ақпарат теориясында (Шеннон формуласы) ақпарат мөлшерін өлшеу үшін қай логарифм қолданылады?", answers: ["10 негізді", "e негізді", "2 негізді (екілік)", "5 негізді"], correct: 2 },
+        { question: "Калькуляторлар шыққанға дейін инженерлер күрделі есептеулерді немен орындады?", answers: ["Логарифмдік сызғышпен", "Абакпен (шот)", "Механикалық сағатпен", "Арифмометрмен"], correct: 0 }
+    ];
+    let currentQuestion = 0, score = 0, studentName = "", canAnswer = true;
+    function startQuiz() {
+        const nameInput = document.getElementById('username').value.trim();
+        if (nameInput === "") { alert("Өтініш, атыңызды енгізіңіз!"); return; }
+        studentName = nameInput;
+        document.getElementById('start-box').style.display = 'none';
+        document.getElementById('quiz-box').style.display = 'block';
+        showQuestion();
+    }
+    function showQuestion() {
+        canAnswer = true; const q = quizData[currentQuestion];
+        document.getElementById('progress').innerText = `Сұрақ ${currentQuestion + 1}/10`;
+        document.getElementById('question-text').innerText = q.question;
+        const optionsBox = document.getElementById('options-box'); optionsBox.innerHTML = '';
+        q.answers.forEach((answer, index) => {
+            const button = document.createElement('button'); button.className = 'option-btn';
+            button.innerText = answer; button.onclick = () => selectAnswer(index, button);
+            optionsBox.appendChild(button);
+        });
+    }
+    function selectAnswer(selectedIndex, clickedButton) {
+        if (!canAnswer) return; canAnswer = false;
+        const q = quizData[currentQuestion]; const buttons = document.querySelectorAll('.option-btn');
+        if (selectedIndex === q.correct) { clickedButton.classList.add('correct'); score++; } 
+        else { clickedButton.classList.add('wrong'); buttons[q.correct].classList.add('correct'); }
+        setTimeout(() => { currentQuestion++; if (currentQuestion < quizData.length) { showQuestion(); } else { showResult(); } }, 1500);
+    }
+    function showResult() {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        let grade = score >= 9 ? "Өте жақсы! Логарифмді керемет меңгергенсіз! 🌟" : score >= 7 ? "Жақсы нәтиже! 👍" : score >= 5 ? "Қанағаттанарлық. 📚" : "Тақырыпты қайтадан оқып көруді ұсынамын. 🔍";
+        document.getElementById('result-text').innerHTML = `Құрметті, <strong>${studentName}</strong>!<br><br>Сіздің көрсеткішіңіз: <span style="color: #007bff; font-size: 28px;">${score} / 10 ұпай</span>.<br><br><small>${grade}</small>`;
+    }
+</script>
+</body>
+</html>
